@@ -1,0 +1,13 @@
+.{
+    .name = .k8s_expand,
+    .version = "0.1.0",
+    .fingerprint = 0xaa362d124c37fdae,
+    .minimum_zig_version = "0.15.2",
+    .dependencies = .{},
+    .paths = .{
+        "build.zig",
+        "build.zig.zon",
+        "src",
+        "README.md",
+    },
+}
