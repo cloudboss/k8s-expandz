@@ -11,9 +11,15 @@ pub fn build(b: *std.Build) void {
         .optimize = optimize,
     });
 
+    const zest = b.dependency("zest", .{});
+
     // Test step
     const mod_tests = b.addTest(.{
         .root_module = mod,
+        .test_runner = .{
+            .path = zest.path("src/root.zig"),
+            .mode = .simple,
+        },
     });
 
     const run_mod_tests = b.addRunArtifact(mod_tests);

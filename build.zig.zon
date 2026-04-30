@@ -2,8 +2,13 @@
     .name = .k8s_expand,
     .version = "0.1.0",
     .fingerprint = 0xaa362d124c37fdae,
-    .minimum_zig_version = "0.15.2",
-    .dependencies = .{},
+    .minimum_zig_version = "0.16.0",
+    .dependencies = .{
+        .zest = .{
+            .url = "git+https://github.com/cloudboss/zest#cd7532a068d1e8ca87df0dee9ea9c191d24bd41a",
+            .hash = "zest-0.1.0-2zk2nt1EAABzZoN2yRNsVSyQ-BQpMlsZu8hMvHMjPE2m",
+        },
+    },
     .paths = .{
         "build.zig",
         "build.zig.zon",
