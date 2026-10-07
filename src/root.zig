@@ -137,7 +137,7 @@ pub fn lookup(context: Context, name: []const u8) ?[]const u8 {
 /// The returned string is allocated with the provided allocator and
 /// must be freed by the caller.
 pub fn expand(allocator: Allocator, input: []const u8, context: Context) ![]u8 {
-    var buf: std.ArrayListUnmanaged(u8) = .empty;
+    var buf: std.ArrayList(u8) = .empty;
     errdefer buf.deinit(allocator);
 
     var cursor: usize = 0;
@@ -182,7 +182,7 @@ pub fn expand(allocator: Allocator, input: []const u8, context: Context) ![]u8 {
 /// Caller must check if result.ptr != input.ptr to know if freeing is needed.
 pub fn expandMaybeAlloc(allocator: Allocator, input: []const u8, context: Context) ![]const u8 {
     // Quick check: if no $ in input, return as-is
-    if (std.mem.indexOfScalar(u8, input, OPERATOR) == null) {
+    if (std.mem.findScalar(u8, input, OPERATOR) == null) {
         return input;
     }
 
@@ -610,7 +610,7 @@ test "expand lots of $( at end" {
     defer env.deinit();
 
     const maps = [_]*const std.StringHashMap([]const u8){&env};
-    const result = try expand(testing.allocator, "foo0--$($($($(" , &maps);
+    const result = try expand(testing.allocator, "foo0--$($($($(", &maps);
     defer testing.allocator.free(result);
     try testing.expectEqualStrings("foo0--$($($($(", result);
 }

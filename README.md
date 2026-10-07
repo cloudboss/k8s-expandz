@@ -18,6 +18,8 @@ Kubernetes uses the `$(VAR_NAME)` syntax for variable expansion in pod specifica
 
 ## Installation
 
+Requires Zig 0.17.0 or newer.
+
 ```bash
 zig fetch --save git+https://github.com/cloudboss/k8s-expandz
 ```
@@ -39,9 +41,9 @@ const std = @import("std");
 const k8s_expand = @import("k8s_expand");
 
 pub fn main() !void {
-    var gpa = std.heap.GeneralPurposeAllocator(.{}){};
-    defer _ = gpa.deinit();
-    const allocator = gpa.allocator();
+    var safe_allocator = std.heap.SafeAllocator.init(std.heap.page_allocator, .{});
+    defer std.debug.assert(safe_allocator.deinit() == 0);
+    const allocator = safe_allocator.allocator();
 
     // Create a variable map
     var env = std.StringHashMap([]const u8).init(allocator);
@@ -133,9 +135,15 @@ const context = [_]*const std.StringHashMap([]const u8){ &env1, &env2 };
 
 ## Building
 
+These commands keep caches, downloaded packages, and build artifacts under `_output`:
+
 ```bash
-zig build        # Build the library
-zig build test   # Run tests
+export ZIG_GLOBAL_CACHE_DIR="${PWD}/_output/zig-global-cache"
+export ZIG_LOCAL_CACHE_DIR="${PWD}/_output/zig-cache"
+export ZIG_LOCAL_PKG_DIR="${PWD}/_output/zig-pkg"
+
+zig build --prefix _output/zig-out        # Build the library
+zig build test --prefix _output/zig-out   # Run tests
 ```
 
 ## License
